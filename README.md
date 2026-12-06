@@ -8,7 +8,7 @@ Tworzę nowoczesne, responsywne strony internetowe i landing page'e — od resta
 - Portfolio i galerie
 - Interaktywne doświadczenia
 
-### Wybrane projekty
+### 🌟 Wybrane projekty
 
 | Projekt | Opis | Demo / Uruchomienie |
 |---------|------|---------------------|
@@ -23,11 +23,11 @@ Tworzę nowoczesne, responsywne strony internetowe i landing page'e — od resta
 Wszystkie strony są w pełni responsywne — wyglądają świetnie na telefonie i komputerze.
 
 ### Jak odpalić lokalnie
-- **Atelier Noir**: sklonuj repo i otwórz `index.html` bezpośrednio w przeglądarce (zero zależności).
-- **Ember Dining**: `python server.py` (Python 3), potem http://localhost:8000 (admin: http://localhost:8000/admin.html, klucz demo: `ember-demo-2026`).
+- **Atelier Noir**: sklonuj repo i otwórz `index.html` bezpośrednio w przeglądarce (zero zależności, czysty HTML/CSS/JS).
+- **Ember Dining**: `python server.py` (Python 3, bez dodatkowych bibliotek), potem http://localhost:8000 (admin: http://localhost:8000/admin.html, klucz demo: `ember-demo-2026`).
 
 ### Stack
-HTML, CSS, JavaScript (vanilla / Tailwind), Python (proste backendy demo)
+HTML, CSS, JavaScript (Tailwind via CDN + Alpine.js), Python (proste backendy demo)
 
 ---
 
