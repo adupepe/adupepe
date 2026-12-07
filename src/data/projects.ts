@@ -28,6 +28,13 @@ export const projects: Project[] = [
     previewNote: "Formularz rezerwacji + lista w panelu admina."
   },
   {
+    id: "abyss",
+    name: "ABYSS",
+    sentence: "Interaktywne zejście sondą. Sonar odczytuje geometrię sceny, a głębokość prowadzi przez wrak, hydrofony i dno.",
+    repo: "https://github.com/adupepe/abyss",
+    demo: "https://adupepe.github.io/abyss/"
+  },
+  {
     id: "atelier",
     name: "Atelier Noir",
     sentence: "Minimalistyczna strona fine dining z menu degustacyjnym i formularzem rezerwacji (demo).",
