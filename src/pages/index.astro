@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { featured, others } from '../data/projects';
+---
+<Layout title="Adu — Portfolio">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="nick">Adu</a>
+      <nav>
+        <a href="#projekty">Projekty</a>
+        <a href="#o-mnie">O mnie</a>
+        <a href="https://github.com/adupepe" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="featured">
+      <div class="container featured-grid">
+        <div class="featured-text">
+          <p class="label">Wyróżniony projekt</p>
+          <h1>{featured.name}</h1>
+          <p class="sentence">{featured.sentence}</p>
+          <div class="actions">
+            <a href={featured.repo} class="btn primary" target="_blank" rel="noopener">Zobacz kod</a>
+            {featured.demo && <a href={featured.demo} class="btn" target="_blank" rel="noopener">Demo</a>}
+          </div>
+          <p class="mono note">{featured.previewNote}</p>
+        </div>
+        <div class="featured-preview">
+          <div class="preview-frame">
+            <div class="preview-bar">
+              <span></span><span></span><span></span>
+              <span class="url">localhost:8000</span>
+            </div>
+            <div class="preview-content">
+              <p class="preview-title">Rezerwacja</p>
+              <div class="form-mock">
+                <div class="field">Imię</div>
+                <div class="field">Data i godzina</div>
+                <div class="field">Liczba osób</div>
+                <div class="btn-mock">Zarezerwuj stolik</div>
+              </div>
+              <p class="preview-caption">Autentyczny formularz z public/index.html + API w server.py</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {featured.caseStudy && (
+      <section class="case-study">
+        <div class="container">
+          <h2>Studium przypadku</h2>
+          <div class="case-grid">
+            <div>
+              <h3>Problem</h3>
+              <p>{featured.caseStudy.problem}</p>
+            </div>
+            <div>
+              <h3>Rozwiązanie</h3>
+              <p>{featured.caseStudy.solution}</p>
+            </div>
+            <div>
+              <h3>Efekt</h3>
+              <p>{featured.caseStudy.effect}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section id="projekty" class="projects">
+      <div class="container">
+        <h2>Pozostałe projekty</h2>
+        <ul class="project-list">
+          {others.map(p => (
+            <li>
+              <a href={p.repo} target="_blank" rel="noopener">
+                <strong>{p.name}</strong>
+                <span>{p.sentence}</span>
+              </a>
+              {p.demo && <a href={p.demo} class="demo-link" target="_blank" rel="noopener">demo</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="o-mnie" class="about">
+      <div class="container">
+        <h2>O mnie</h2>
+        <p>Buduję strony internetowe, które mają konkretne zastosowanie: restauracje z rezerwacjami, kawiarnie, sklepy, landingi produktów. Lubię, gdy frontend i prosty backend działają razem bez zbędnych zależności.</p>
+        <p>Najczęściej HTML, CSS, JavaScript i Python. Wszystko statyczne lub z minimalnym serwerem, żeby dało się szybko pokazać i uruchomić.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Adu · <a href="https://github.com/adupepe">github.com/adupepe</a></p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .header { border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+  .header-inner { display: flex; justify-content: space-between; align-items: baseline; }
+  .nick { font-family: Newsreader, Georgia, serif; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+  nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
+  .featured { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--line); }
+  .featured-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 768px) { .featured-grid { grid-template-columns: 40% 1fr; gap: 3rem; align-items: start; } }
+  .label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+  h1 { font-family: Newsreader, Georgia, serif; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; line-height: 1.05; margin: 0 0 1rem; }
+  .sentence { font-size: 1.125rem; margin: 0 0 1.5rem; max-width: 32ch; }
+  .actions { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+  .btn { display: inline-block; padding: 0.6rem 1.1rem; border: 1px solid var(--ink); border-radius: 2px; font-size: 0.9rem; font-weight: 500; }
+  .btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.1); }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+  .featured-preview { min-height: 280px; }
+  .preview-frame { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: white; }
+  .preview-bar { background: #f0ebe3; padding: 0.5rem 0.75rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--muted); }
+  .preview-bar span:nth-child(-n+3) { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+  .url { margin-left: auto; }
+  .preview-content { padding: 1.5rem; }
+  .preview-title { font-family: Newsreader, serif; font-size: 1.25rem; margin: 0 0 1rem; }
+  .form-mock .field { border: 1px solid var(--line); padding: 0.6rem 0.75rem; margin-bottom: 0.5rem; border-radius: 3px; color: var(--muted); font-size: 0.9rem; }
+  .btn-mock { background: var(--accent); color: white; text-align: center; padding: 0.65rem; border-radius: 3px; font-weight: 500; margin-top: 0.5rem; }
+  .preview-caption { font-size: 0.75rem; color: var(--muted); margin: 1rem 0 0; }
+  .case-study { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+  .case-study h2, .projects h2, .about h2 { font-family: Newsreader, serif; font-size: 1.75rem; margin: 0 0 1.5rem; }
+  .case-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 768px) { .case-grid { grid-template-columns: repeat(3, 1fr); } }
+  .case-grid h3 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+  .case-grid p { margin: 0; }
+  .projects { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+  .project-list { list-style: none; padding: 0; margin: 0; }
+  .project-list li { border-bottom: 1px solid var(--line); padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .project-list li:first-child { border-top: 1px solid var(--line); }
+  .project-list a strong { font-family: Newsreader, serif; font-size: 1.25rem; font-weight: 600; display: block; margin-bottom: 0.25rem; }
+  .project-list a span { color: var(--muted); font-size: 0.95rem; }
+  .demo-link { font-size: 0.8rem; color: var(--accent); white-space: nowrap; }
+  .about { padding: 3rem 0 4rem; }
+  .about p { max-width: 60ch; margin: 0 0 1rem; }
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 374px) { .header-inner { flex-direction: column; gap: 0.75rem; } nav { gap: 1rem; } }
+</style>
