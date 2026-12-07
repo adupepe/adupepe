@@ -1,34 +1,26 @@
-# Cześć, jestem Adu 👋
+# Portfolio Adu
 
-Tworzę nowoczesne, responsywne strony internetowe i landing page'e — od restauracji i sklepów po portfolio i platformy SaaS.
+Osobiste portfolio programisty. Strona statyczna zbudowana w Astro.
 
-### Co robię
-- Strony prezentacyjne i landingi
-- Sklepy i storefronty
-- Portfolio i galerie
-- Interaktywne doświadczenia
+## Lokalne uruchomienie
 
-### 🌟 Wybrane projekty
+```bash
+npm install
+npm run dev
+```
 
-| Projekt | Opis | Demo / Uruchomienie |
-|---------|------|---------------------|
-| **Atelier Noir** | Minimalistyczna strona restauracji fine dining | [Repo](https://github.com/adupepe/atelier-noir) — otwórz `index.html` w przeglądarce |
-| **Ember Dining** | Kompletna strona restauracji z systemem rezerwacji + panel admin | [Repo](https://github.com/adupepe/ember-dining) — `python server.py` |
-| **Terra Coffee** | Strona kawiarni speciality | [Demo](https://adupepe.github.io/terra-coffee/) |
-| **Aurora Storefront** | Sklep z elektroniką i koszykiem | [Demo](https://adupepe.github.io/aurora-storefront/) |
-| **Pulse Landing** | Landing page produktu SaaS | [Demo](https://adupepe.github.io/pulse-landing/) |
-| **Lens Studio** | Portfolio fotografa | [Demo](https://adupepe.github.io/lens-studio/) |
-| **Pixel Press** | Nowoczesny magazyn / blog | [Demo](https://adupepe.github.io/pixel-press/) |
+## Budowanie
 
-Wszystkie strony są w pełni responsywne — wyglądają świetnie na telefonie i komputerze.
+```bash
+npm run build
+```
 
-### Jak odpalić lokalnie
-- **Atelier Noir**: sklonuj repo i otwórz `index.html` bezpośrednio w przeglądarce (zero zależności, czysty HTML/CSS/JS).
-- **Ember Dining**: `python server.py` (Python 3, bez dodatkowych bibliotek), potem http://localhost:8000 (admin: http://localhost:8000/admin.html, klucz demo: `ember-demo-2026`).
+Wynik w katalogu `dist/`.
 
-### Stack
-HTML, CSS, JavaScript (Tailwind via CDN + Alpine.js), Python (proste backendy demo)
+## Publikacja na GitHub Pages
 
----
+Repozytorium jest skonfigurowane pod `https://adupepe.github.io/adupepe/`.
 
-Chcesz podobną stronę dla swojego biznesu? Napisz do mnie!
+Workflow w `.github/workflows/deploy.yml` buduje i wdraża automatycznie przy pushu do `main`.
+
+Aby zmienić wyróżniony projekt, edytuj `src/data/projects.ts` (ustaw `featured: true` na wybranym i `false` na pozostałych).
