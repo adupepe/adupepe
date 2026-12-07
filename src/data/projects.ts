@@ -32,7 +32,7 @@ export const projects: Project[] = [
     name: "ABYSS",
     sentence: "Interaktywne zejście sondą. Sonar odczytuje geometrię sceny, a głębokość prowadzi przez wrak, hydrofony i dno.",
     repo: "https://github.com/adupepe/abyss",
-    demo: "https://adupepe.github.io/adupepe/abyss/"
+    demo: "https://adupepe.github.io/abyss/"
   },
   {
     id: "atelier",
